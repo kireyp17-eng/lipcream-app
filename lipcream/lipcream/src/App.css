@@ -1,0 +1,247 @@
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #ffe6f0, #ffd9e8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+header.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 900px;
+  width: 90%;
+  margin: 20px auto;
+  padding: 15px 25px;
+  background: linear-gradient(135deg, #ff8fa3, #ff6b81);
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  color: #fff;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin: 0;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+/* ===== TOMBOL TAMBAH ===== */
+.btn-add {
+  padding: 12px 24px;
+  border: none;
+  background: linear-gradient(135deg, #ff6b81, #ff4757);
+  color: white;
+  border-radius: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 6px 20px rgba(255,107,129,0.4);
+}
+
+.btn-add:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(255,107,129,0.5);
+}
+
+/* ===== CARD GRID ===== */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding-bottom: 50px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: linear-gradient(145deg, #fff0f5, #ffe6f2);
+  padding: 25px 20px;
+  border-radius: 25px;
+  width: 220px;
+  text-align: center;
+  box-shadow: 0 15px 25px rgba(0,0,0,0.15), 0 5px 15px rgba(255,107,129,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 35px rgba(0,0,0,0.2), 0 10px 20px rgba(255,107,129,0.3);
+}
+
+/* ===== SHADE COLOR CIRCLE ===== */
+.shade-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin: 10px auto;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* ===== CARD TEXT ===== */
+.card h2 {
+  margin: 10px 0 5px 0;
+  color: #d6336c;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+
+.card p {
+  margin: 5px 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+/* ===== BADGE ===== */
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ff6b81, #ff4757);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  margin-top: 12px;
+  text-transform: uppercase;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+/* ===== CARD ACTIONS (EDIT / DELETE) ===== */
+.card-actions {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  gap: 5px;
+}
+
+.card:hover .card-actions {
+  display: flex;
+}
+
+.card-actions button {
+  padding: 5px 8px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #ff6b81, #ff4757);
+  transition: all 0.2s;
+}
+
+.card-actions button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 3px 10px rgba(255,107,129,0.4);
+}
+
+/* ===== MODAL POP-UP ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(214, 51, 108, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal {
+  background: linear-gradient(145deg, #ffe6f2, #fff0f5);
+  padding: 30px 35px;
+  border-radius: 25px;
+  width: 420px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  position: relative;
+  animation: popUp 0.3s ease-out;
+}
+
+.modal h3 {
+  margin-top: 0;
+  color: #d6336c;
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.modal input,
+.modal select {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 15px;
+  border: 1.5px solid #ffadbc;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.modal input:focus,
+.modal select:focus {
+  outline: none;
+  border-color: #ff6b81;
+  box-shadow: 0 0 8px #ff6b81aa;
+}
+
+/* ===== MODAL ACTIONS ===== */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn-cancel {
+  padding: 10px 20px;
+  border: none;
+  background: #ff6b81;
+  color: white;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.btn-cancel:hover {
+  background: #d6336c;
+}
+
+button[type="submit"] {
+  background: linear-gradient(135deg, #ff6b81, #ff4757);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+button[type="submit"]:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(255,107,129,0.4);
+}
+
+/* ===== ANIMASI ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popUp {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
